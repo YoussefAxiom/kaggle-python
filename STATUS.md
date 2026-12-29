@@ -13,5 +13,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the README says which language feature each part of the program exercises |
-| Practiced | done | the program runs on real data and its output is committed |
-| Mastered | **not claimed** | would need the course exercises solved independently, or a program on unfamiliar data written without the course beside it |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
