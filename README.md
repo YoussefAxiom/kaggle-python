@@ -75,3 +75,9 @@ Sex is the strongest split in the data: 74.2% of women survived against 18.9% of
 ## Data
 
 The Titanic training set, 891 rows and 12 columns. It is public and contains no personal data about anyone living.
+
+## Interview question
+
+**You wrote this with the standard library and no pandas. What did that cost you, and what did it teach that pandas would have hidden?**
+
+It cost maybe forty lines of grouping and counting by hand. It taught what `groupby` actually does: a dictionary keyed by a tuple, then a pass over the values. With pandas the same report is three lines and the mechanics stay invisible, which is fine until a group-by returns a shape you did not expect and you have no model of what happened underneath.
