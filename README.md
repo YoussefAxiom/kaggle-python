@@ -81,3 +81,33 @@ The Titanic training set, 891 rows and 12 columns. It is public and contains no 
 **You wrote this with the standard library and no pandas. What did that cost you, and what did it teach that pandas would have hidden?**
 
 It cost maybe forty lines of grouping and counting by hand. It taught what `groupby` actually does: a dictionary keyed by a tuple, then a pass over the values. With pandas the same report is three lines and the mechanics stay invisible, which is fine until a group-by returns a shape you did not expect and you have no model of what happened underneath.
+
+## A second exercise: `csv_summary.py`
+
+The Titanic report answers questions about one file. This one answers questions about any file: row count, and min, max and mean for every numeric column, with no pandas and no numpy.
+
+```bash
+python3 csv_summary.py data.csv
+python3 -m unittest -v test_csv_summary.py    # 6 tests
+```
+
+Real run on a three-row file:
+
+```
+n,value
+1,5
+2,15
+3,25
+
+$ python3 csv_summary.py sample.csv
+sample.csv: 3 rows, 2 columns
+column   count           min           max          mean
+n           3             1             3             2
+value       3             5            25            15
+```
+
+The interesting decision is what counts as a number. An empty cell is skipped, not read as zero, and a text column is dropped instead of raising - a summary that silently turns blanks into zeros reports a mean nobody should trust.
+
+## Interview question: `list` or `tuple`, and when do you choose one?
+
+A list is a sequence you intend to change; a tuple is a record whose shape is fixed. Choose a tuple when the position carries meaning and the length is part of the contract (a coordinate, a `(name, score)` pair), because unpacking it is safe and it can be a dict key or a set member; choose a list when you will append, sort in place, or hand it to something that mutates. In this repository `summarise` returns dicts of dicts rather than tuples because the fields are named, and `top_n`-style pairs stay tuples because their order is the meaning.
