@@ -1,0 +1,34 @@
+passengers: 891
+survived: 342 (38.4%)
+
+survival by sex
+  female    74.2%
+  male      18.9%
+
+survival by passenger class
+  class 1   63.0%
+  class 2   47.3%
+  class 3   24.2%
+
+survival by age band
+  under 18   54.0%  (113 people)
+  18-29      35.1%  (271 people)
+  30-49      41.8%  (256 people)
+  50+        36.5%  (74 people)
+  unknown    29.4%  (177 people)
+
+embarkation ports
+  S: 644
+  C: 168
+  Q: 77
+  unknown: 2
+
+age
+  known: 714 of 891
+  mean: 29.7  min: 0  max: 80
+
+fare
+  mean: 32.20  max: 512.33
+  highest fare: Ward, Miss. Anna (512.33)
+
+travelling with three or more relatives: 91 (survival 34.1%)
